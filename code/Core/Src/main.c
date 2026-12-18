@@ -22,6 +22,7 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include <stdio.h>
+#include "mpu9250.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -67,6 +68,10 @@ int32_t t_fine = 0;
 // Valeurs brutes 32 bits non compensees
 int32_t adc_P = 0;
 int32_t adc_T = 0;
+
+// Handle et mesures de l'accelerometre MPU9250
+MPU9250_Handle_t hmpu;
+uint8_t mpu_ok = 0;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -238,6 +243,17 @@ int main(void)
   {
     printf("Erreur lecture etalonnage I2C\r\n");
   }
+
+  // 4. Initialisation de l'accelerometre MPU9250 (+/- 2g)
+  if (MPU9250_Init(&hmpu, &hi2c1, MPU9250_ACCEL_FS_2G) == HAL_OK)
+  {
+    mpu_ok = 1;
+    printf("ID MPU9250 : 0x%02X (addr 0x%02X)\r\n", hmpu.who_am_i, (unsigned int)hmpu.dev_addr);
+  }
+  else
+  {
+    printf("Erreur init MPU9250 (WHO_AM_I=0x%02X)\r\n", hmpu.who_am_i);
+  }
   /* USER CODE END 2 */
 
   /* Initialize leds */
@@ -289,7 +305,25 @@ int main(void)
     }
     else
     {
-      printf("Erreur lecture mesures I2C\r\n");
+      printf("Erreur lecture mesures BMP280 I2C\r\n");
+    }
+
+    if (mpu_ok)
+    {
+      MPU9250_AccelRaw_t accel_raw = {0};
+      MPU9250_AccelMg_t accel_mg = {0};
+
+      if (MPU9250_ReadAccelRaw(&hmpu, &accel_raw) == HAL_OK)
+      {
+        MPU9250_ConvertToMg(&hmpu, &accel_raw, &accel_mg);
+        printf("Accel Brut -> X=%d, Y=%d, Z=%d | mg -> X=%ld, Y=%ld, Z=%ld\r\n",
+               accel_raw.x, accel_raw.y, accel_raw.z,
+               accel_mg.x_mg, accel_mg.y_mg, accel_mg.z_mg);
+      }
+      else
+      {
+        printf("Erreur lecture accelerometre MPU9250\r\n");
+      }
     }
 
     HAL_Delay(500);

@@ -1,8 +1,8 @@
-../Core/Src/main.c:90:9:bmp280_compensate_T_int32	1
-../Core/Src/main.c:107:10:bmp280_compensate_P_int32	3
-../Core/Src/main.c:147:5:main	18
-../Core/Src/main.c:304:6:SystemClock_Config	3
-../Core/Src/main.c:352:13:MX_I2C1_Init	2
-../Core/Src/main.c:384:13:MX_USART2_UART_Init	2
-../Core/Src/main.c:415:13:MX_GPIO_Init	1
-../Core/Src/main.c:440:6:Error_Handler	1
+../Core/Src/main.c:95:9:bmp280_compensate_T_int32	1
+../Core/Src/main.c:112:10:bmp280_compensate_P_int32	3
+../Core/Src/main.c:152:5:main	21
+../Core/Src/main.c:338:6:SystemClock_Config	3
+../Core/Src/main.c:386:13:MX_I2C1_Init	2
+../Core/Src/main.c:418:13:MX_USART2_UART_Init	2
+../Core/Src/main.c:449:13:MX_GPIO_Init	1
+../Core/Src/main.c:474:6:Error_Handler	1
